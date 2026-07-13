@@ -101,7 +101,9 @@ void LowLevelCmdNode::Init() {
   InitLowCmd(); 
   low_cmd_pub_ = this->create_publisher<unitree_go::msg::LowCmd>("/lowcmd", 1);
   low_state_sub_ = this->create_subscription<unitree_go::msg::LowState>(
-      "/lowstate", 10, [this](const unitree_go::msg::LowState::SharedPtr msg) {
+      "/lowstate", 
+      rclcpp::SensorDataQoS(),
+       [this](const unitree_go::msg::LowState::SharedPtr msg) {
         LowStateMessageHandler(msg);
       });
   
